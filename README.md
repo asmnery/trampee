@@ -37,6 +37,9 @@ As pessoas, empresas e vagas de exemplo são inventadas.
 
 ## Como a gente trabalha
 
-- Um commit para cada alteração, em português, dizendo o que mudou.
+- Um commit para cada alteração, no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/): `tipo(parte): o que mudou`.
+  - `feat` recurso novo, `fix` conserto, `style` só visual, `docs` documentação, `test` testes, `refactor` e `chore` arrumação interna
+  - Exemplo: `feat(vagas): permite ordenar por salário`
+- Versões seguem o [SemVer](https://semver.org/lang/pt-BR/) e ganham uma tag (`v0.2.0`). Cada tag é um ponto de volta seguro.
 - Antes de enviar, dentro de `app`: `npm run teste` e `npm run tipos`.
 - O que falta para abrir ao público está no [LEIA-ME do aplicativo](app/LEIA-ME.md).
