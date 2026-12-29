@@ -6,11 +6,12 @@ Rede social de trabalho em vídeo curto: a pessoa mostra o que sabe fazer, a emp
 
 | No computador | No celular |
 | --- | --- |
-| <img src="docs/fotos/computador.jpg" alt="Feed no computador, com o vídeo no meio e os comentários ao lado" width="640"> | <img src="docs/fotos/celular.jpg" alt="Feed no celular, com o vídeo de uma soldadora" width="190"> |
+| <img src="docs/fotos/computador.jpg" alt="Feed no computador, com o vídeo no meio e a pessoa ao lado" width="640"> | <img src="docs/fotos/celular.jpg" alt="Feed no celular, com o vídeo de uma confeiteira" width="190"> |
 
 ## O que já tem
 
 - **Feed em vídeo:** a tela pega a cor de quem está em cena.
+- **Manda bem:** quem já viu a pessoa trabalhar confirma a habilidade, ali do lado do vídeo.
 - **Tenho interesse:** segure o botão para enviar. Se os dois lados quiserem, dá match e a conversa abre.
 - **Vagas:** só entram com o salário na tela.
 - **Gravação:** a pessoa grava e publica pelo próprio app.
@@ -33,7 +34,13 @@ npm run iniciar
 
 O site abre em http://localhost:4949 e o aplicativo em http://localhost:4949/app/. Para entrar, escolha um dos perfis de exemplo; não tem senha.
 
-As pessoas, empresas e vagas de exemplo são inventadas.
+Os perfis, as empresas e as vagas de exemplo são inventados. As cenas são do banco de vídeos Coverr, e quem aparece nelas não tem relação com o Trampee. A lista está em [CREDITOS.md](CREDITOS.md).
+
+## Ideias de logo
+
+A logo ainda não foi escolhida. As opções estão em [`docs/logo`](docs/logo), em SVG.
+
+![Seis ideias de logo do Trampee](docs/logo/quadro.png)
 
 ## Como a gente trabalha
 

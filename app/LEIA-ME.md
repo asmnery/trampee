@@ -21,9 +21,9 @@ Precisa do [Node.js](https://nodejs.org) 22.18 ou mais novo. Os vídeos enviados
 - `web`: as telas (React)
 - `server`: a API e o banco (Hono e SQLite, em `dados/`)
 - `shared`: o que os dois lados usam (categorias, cores, formatos)
-- `demo`: vídeos e fotos dos personagens de exemplo
+- `demo`: vídeos e fotos dos perfis de exemplo, montados por `scripts/videos-reais.mjs` a partir de `demo/roteiros.json`
 
-Variáveis: `PORTA` (4949), `TRAMPEE_DADOS` (pasta do banco e dos vídeos), `TRAMPEE_DEMO=0` (desliga os personagens e a entrada sem senha).
+Variáveis: `PORTA` (4949), `TRAMPEE_DADOS` (pasta do banco e dos vídeos), `TRAMPEE_DEMO=0` (desliga os perfis de exemplo e a entrada sem senha).
 
 ## Visual
 
