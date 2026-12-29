@@ -177,7 +177,29 @@ export function escutar(evento: string, f: Escuta) {
   escutas.set(evento, s)
   return () => { s.delete(f) }
 }
+/** O navegador só abre seis conexões por site. Aba escondida ou página guardada no histórico devolve a dela. */
 export function ligarEventos() {
+  let fonte: EventSource | null = abrirEventos()
+  let espera = 0
+  const desligar = () => { clearTimeout(espera); fonte?.close(); fonte = null }
+  const ligar = () => {
+    clearTimeout(espera)
+    if (fonte) return
+    fonte = abrirEventos()
+    carregarSessao() // o que chegou enquanto estava desligado
+  }
+  const mudou = () => { if (document.hidden) espera = window.setTimeout(desligar, 20_000); else ligar() }
+  document.addEventListener('visibilitychange', mudou)
+  addEventListener('pagehide', desligar)
+  addEventListener('pageshow', ligar)
+  return () => {
+    desligar()
+    document.removeEventListener('visibilitychange', mudou)
+    removeEventListener('pagehide', desligar)
+    removeEventListener('pageshow', ligar)
+  }
+}
+function abrirEventos() {
   const fonte = new EventSource('/api/eventos')
   for (const evento of ['aviso', 'mensagem', 'envio']) fonte.addEventListener(evento, (e) => {
     const dados = JSON.parse((e as MessageEvent).data)
@@ -196,5 +218,5 @@ export function ligarEventos() {
     }
     escutas.get(evento)?.forEach((f) => f(dados))
   })
-  return () => fonte.close()
+  return fonte
 }
