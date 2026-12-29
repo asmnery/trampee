@@ -1,6 +1,7 @@
 /* ---------- a vaga como cartão ---------- */
 .lista-vagas { display: grid; gap: 12px; }
-.contagem { color: var(--cinza); font-size: .9375rem; }
+.contagem { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--cinza); font-size: .9375rem; }
+.contagem select { appearance: none; min-height: 44px; max-width: 62%; padding: 0 36px 0 14px; border: 0; border-radius: 14px; background: #FFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2316181D' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 11px; color: var(--tinta); font-weight: 600; cursor: pointer; text-overflow: ellipsis; }
 .contagem b { color: var(--tinta); font-weight: 600; }
 .placa.lista { gap: 14px; }
 .cartao-vaga { position: relative; display: grid; justify-items: start; align-content: center; gap: 8px; min-height: 192px; padding: 16px 134px 16px 17px; border-radius: var(--rc); background: linear-gradient(105deg, color-mix(in oklab, var(--aura) 34%, var(--cartao)), var(--cartao) 74%); overflow: hidden; transition: scale .25s var(--sai), box-shadow .25s; }

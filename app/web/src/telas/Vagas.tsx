@@ -1,7 +1,7 @@
-import { useDeferredValue, useEffect, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useParams } from 'wouter'
 import { CaretLeftIcon, MagnifyingGlassIcon, PlayIcon, SlidersHorizontalIcon } from '@phosphor-icons/react'
-import { AREAS, CONTRATOS, MODELOS, UFS, type VagaDTO } from '../../../shared/dominio.ts'
+import { AREAS, CONTRATOS, MODELOS, ordenarVagas, UFS, type OrdemVagas, type VagaDTO } from '../../../shared/dominio.ts'
 import { pedir } from '../api.ts'
 import { usarCor, useEu } from '../estado.ts'
 import { estiloAura, plural, useBusca, useLargo, useTitulo } from '../util.ts'
@@ -9,7 +9,7 @@ import { Campo, Carregando, Escolha, Falhou, Folha, Placa, Vazio } from '../peca
 import { CartaoVaga, DetalheVaga } from '../pecas/Vaga.tsx'
 
 const LIMPO = { area: '', contrato: '', modelo: '', uf: '', min: '' }
-let memoria = { q: '', f: LIMPO }
+let memoria: { q: string; f: typeof LIMPO; ordem: OrdemVagas } = { q: '', f: LIMPO, ordem: 'padrao' }
 
 // O que a lista já trouxe serve de primeira versão do detalhe: a tela abre cheia, sem piscar.
 const conhecidas = new Map<number, VagaDTO>()
@@ -21,15 +21,17 @@ export function Vagas() {
   const [, ir] = useLocation()
   const [q, setQ] = useState(memoria.q)
   const [f, setF] = useState(memoria.f)
+  const [ordem, setOrdem] = useState(memoria.ordem)
   const [filtros, setFiltros] = useState(false)
   const termo = useDeferredValue(q)
-  useEffect(() => { memoria = { q, f } }, [q, f])
+  useEffect(() => { memoria = { q, f, ordem } }, [q, f, ordem])
   const parametros = new URLSearchParams({ q: termo, ...f }).toString()
-  const { dados, erro, recarregar } = useBusca(async () => {
+  const { dados: achadas, erro, recarregar } = useBusca(async () => {
     const lista = await pedir<VagaDTO[]>('GET', `/vagas?${parametros}`)
     lista.forEach((v) => conhecidas.set(v.id, v))
     return lista
   }, [parametros, eu?.id])
+  const dados = useMemo(() => achadas && ordenarVagas(achadas, ordem), [achadas, ordem])
   const ligados = Object.values(f).filter(Boolean).length
   const escolhida = id ? Number(id) : largo ? dados?.[0]?.id : undefined
   useTitulo('Vagas')
@@ -60,7 +62,10 @@ export function Vagas() {
         <Placa className="lista">
           {erro ? <Falhou erro={erro} tentar={recarregar} /> : !dados ? <Carregando cartoes /> : !dados.length
             ? <Vazio titulo="Nenhuma vaga assim agora" acao={<button className="botao" onClick={() => { setQ(''); setF(LIMPO) }}>Limpar busca e filtros</button>}>Tente outra palavra ou um salário mínimo menor.</Vazio>
-            : <><p className="contagem"><b>{plural(dados.length, 'vaga', 'vagas')}</b>, todas com salário e prazo de resposta</p>
+            : <><div className="contagem"><p><b>{plural(dados.length, 'vaga', 'vagas')}</b> com salário</p>
+                  <select value={ordem} onChange={(e) => setOrdem(e.target.value as OrdemVagas)} aria-label="Ordenar vagas">
+                    <option value="padrao">{eu?.tipo === 'pessoa' ? 'Para você' : 'Mais novas'}</option><option value="salario">Maior salário</option><option value="resposta">Resposta mais rápida</option>
+                  </select></div>
                 <div className="lista-vagas">{dados.map((v) => <CartaoVaga key={v.id} v={v} marcada={largo && v.id === escolhida} />)}</div></>}
         </Placa>
       </section>

@@ -275,6 +275,14 @@ export function faixaSalarial(v: { salarioMin: number; salarioMax: number; perio
   return curto && v.periodo === 'mes' ? faixa : `${faixa} ${PERIODOS[v.periodo]}`
 }
 
+export type OrdemVagas = 'padrao' | 'salario' | 'resposta'
+/** Ordena sem mexer na lista recebida. Salário só se compara por mês: diária, hora e projeto ficam depois. */
+export function ordenarVagas<V extends Pick<VagaDTO, 'salarioMin' | 'salarioMax' | 'periodo' | 'prazoResposta'>>(vagas: V[], ordem: OrdemVagas): V[] {
+  if (ordem === 'salario') return vagas.toSorted((a, z) => Number(z.periodo === 'mes') - Number(a.periodo === 'mes') || z.salarioMax - a.salarioMax || z.salarioMin - a.salarioMin)
+  if (ordem === 'resposta') return vagas.toSorted((a, z) => a.prazoResposta - z.prazoResposta)
+  return vagas
+}
+
 /** Compara texto sem acento, caixa ou espaço sobrando: "Solda TIG" = "solda tig". */
 export function normalizar(texto: string) {
   return texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim().replace(/\s+/g, ' ')
