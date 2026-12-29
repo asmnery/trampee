@@ -36,11 +36,11 @@ O site abre em http://localhost:4949 e o aplicativo em http://localhost:4949/app
 
 Os perfis, as empresas e as vagas de exemplo são inventados. As cenas são do banco de vídeos Coverr, e quem aparece nelas não tem relação com o Trampee. A lista está em [CREDITOS.md](CREDITOS.md).
 
-## Ideias de logo
+## Logo
 
-A logo ainda não foi escolhida. As opções estão em [`docs/logo`](docs/logo), em SVG.
+<img src="docs/logo/5-tezinho-icone.svg" alt="Tezinho, a logo do Trampee: um t minúsculo com alguém pulando na ponta da trave" width="96">
 
-![Seis ideias de logo do Trampee](docs/logo/quadro.png)
+A logo é o **Tezinho**: um "t" em que a trave é a cama elástica, com alguém pulando na ponta. O SVG está em [`docs/logo/5-tezinho.svg`](docs/logo/5-tezinho.svg), e as outras ideias ficam guardadas na mesma pasta.
 
 ## Como a gente trabalha
 
