@@ -253,6 +253,20 @@ const COMENTARIOS: [video: string, de: string, texto: string, horas: number][] =
   ['casco-vaga', 'lucas.corre', 'Aceita quem vem de fora do estado?', 90],
 ]
 
+/** Suba este número quando os perfis de exemplo mudarem: cada computador troca os dele ao ligar. */
+const VERSAO_DEMO = 2
+
+/** Planta os perfis de exemplo num banco novo e troca os antigos num banco que já existe. Conta de verdade fica. */
+export async function prepararDemo(b: Banco, copia: string) {
+  if (b.um('select 1 from usuarios')) {
+    if (b.um('pragma user_version')!.user_version >= VERSAO_DEMO) return false
+    b.rodar('vacuum into ?', copia)
+    b.rodar('delete from usuarios where demo = 1')
+  }
+  await semear(b)
+  return true
+}
+
 export async function semear(b: Banco) {
   const agora = Date.now()
   const senha = await cifrarSenha(randomBytes(24).toString('hex')) // ninguém entra por senha nas contas demo
@@ -261,6 +275,7 @@ export async function semear(b: Banco) {
   const sorte = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296 }
 
   b.transacao(() => {
+    b.rodar(`pragma user_version = ${VERSAO_DEMO}`)
     const ids = new Map<string, number>()
     const gravar = (g: Gente, tipo: 'pessoa' | 'empresa') => {
       const arquivo = tipo === 'pessoa' ? `${g.handle}.jpg` : `${g.handle}.svg`
@@ -304,12 +319,14 @@ export async function semear(b: Banco) {
     for (const p of POSTS) {
       const arquivo = `${PASTA}/videos/${p.video}.mp4`
       if (!existsSync(arquivo)) continue
-      const medida = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', arquivo], { encoding: 'utf8', windowsHide: true })
-      const duracao = Number(medida.stdout) || 10
+      const medida = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', arquivo], { encoding: 'utf8', windowsHide: true })
+      const info = JSON.parse(medida.stdout || '{}')
+      const duracao = Number(info.format?.duration) || 10
+      const mudo = Number(!!info.streams && !info.streams.some((s: any) => s.codec_type === 'audio'))
       const envio = randomUUID()
       const em = agora - p.horas * HORA
-      b.rodar(`insert into envios (id, usuario_id, status, video, poster, duracao, criado_em) values (?,?,'pronto',?,?,?,?)`, envio, id(p.autor),
-        `/midia/demo/videos/${p.video}.mp4`, `/midia/demo/videos/${p.video}.jpg`, duracao, em)
+      b.rodar(`insert into envios (id, usuario_id, status, video, poster, duracao, mudo, criado_em) values (?,?,'pronto',?,?,?,?,?)`, envio, id(p.autor),
+        `/midia/demo/videos/${p.video}.mp4`, `/midia/demo/videos/${p.video}.jpg`, duracao, mudo, em)
       const { id: post } = b.rodar('insert into posts (autor_id, envio_id, tipo, legenda, gancho, tags, area, vaga_id, valor, criado_em) values (?,?,?,?,?,?,?,?,?,?)',
         id(p.autor), envio, p.tipo, p.legenda, p.gancho, JSON.stringify(p.tags), p.area, p.vaga ? vagas.get(p.vaga)! : null, p.valor ?? null, em)
       posts.set(p.video, post)

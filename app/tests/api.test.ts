@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { criarApp } from '../server/app.ts'
 import { Banco } from '../server/banco.ts'
 import { Midia } from '../server/midia.ts'
+import { prepararDemo } from '../server/semente.ts'
 
 const pasta = mkdtempSync(join(tmpdir(), 'trampee-teste-'))
 const banco = new Banco(':memory:')
@@ -276,6 +277,49 @@ test('feed: visitante vê, dono não vê o próprio, bloqueado e denunciado some
   const depois = await ids(a)
   assert.ok(!depois.includes(doB) && !depois.includes(daVaga))
   assert.equal((await new Pessoa().pedir('GET', '/feed?aba=seguindo')).status, 401)
+})
+
+test('veja também: primeiro da mesma pessoa, sem repetir o próprio, sem bloqueado nem vaga encerrada', async () => {
+  const [a, b, e] = [await criar('pessoa'), await criar('pessoa'), await criar('empresa')]
+  const [um, dois, deB] = [postar(a), postar(a), postar(b)]
+  const v = await abrirVaga(e)
+  const daVaga = postar(e, { tipo: 'vaga', vaga: v.id })
+  const ids = async (p: Pessoa) => (await p.pedir('GET', `/posts/${um}/parecidos`)).d.map((x: any) => x.id)
+  const antes = await ids(e)
+  assert.equal(antes[0], dois)
+  assert.ok(!antes.includes(um) && antes.length <= 6)
+  await e.pedir('PATCH', `/vagas/${v.id}`, { aberta: false })
+  await e.pedir('PUT', `/perfis/${b.eu.handle}/bloquear`)
+  const depois = await ids(e)
+  assert.ok(!depois.includes(daVaga) && !depois.includes(deB))
+})
+
+test('perfis de exemplo antigos são trocados uma vez só, com cópia, e conta de verdade fica', async () => {
+  const b = new Banco(join(pasta, 'exemplos.db'))
+  const copia = join(pasta, 'copia.db')
+  const novo = (id: number, handle: string, demo: number) => b.rodar(`insert into usuarios (id, tipo, handle, nome, email, senha, demo, criado_em) values (?,'pessoa',?,?,?,'-',?,0)`, id, handle, handle, `${handle}@teste.invalid`, demo)
+  novo(1, 'boneco.antigo', 1)
+  novo(2, 'gente.de.verdade', 0)
+  assert.equal(await prepararDemo(b, copia), true)
+  const tem = (banco: Banco, h: string) => !!banco.um('select 1 from usuarios where handle = ?', h)
+  assert.deepEqual([tem(b, 'boneco.antigo'), tem(b, 'gente.de.verdade'), tem(b, 'davi.barista')], [false, true, true])
+  assert.equal(await prepararDemo(b, copia), false)
+  b.fechar()
+  const c = new Banco(copia)
+  assert.ok(tem(c, 'boneco.antigo'))
+  c.fechar()
+})
+
+test('banco antigo ganha a coluna de vídeo mudo sem perder nada', () => {
+  const arquivo = join(pasta, 'antigo.db')
+  const velho = new Banco(arquivo)
+  velho.rodar(`insert into usuarios (id, tipo, handle, nome, email, senha, criado_em) values (1,'pessoa','x','X','x@teste.invalid','-',0)`)
+  velho.rodar(`insert into envios (id, usuario_id, criado_em) values ('a',1,0)`)
+  velho.rodar('alter table envios drop column mudo')
+  velho.fechar()
+  const novo = new Banco(arquivo)
+  assert.equal(novo.um(`select mudo from envios where id = 'a'`)!.mudo, 0)
+  novo.fechar()
 })
 
 test('curtir, salvar e comentar; só o autor ou o dono do vídeo apaga comentário', async () => {

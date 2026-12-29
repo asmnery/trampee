@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { criarApp } from './app.ts'
 import { Banco } from './banco.ts'
 import { Midia } from './midia.ts'
-import { semear } from './semente.ts'
+import { prepararDemo } from './semente.ts'
 
 const raiz = resolve(import.meta.dirname, '..')
 const porta = Number(process.env.PORTA ?? 4949)
@@ -16,7 +16,7 @@ const dados = resolve(process.env.TRAMPEE_DADOS ?? `${raiz}/dados`)
 const banco = new Banco(`${dados}/trampee.db`)
 const midia = new Midia(dados, `${raiz}/demo`)
 await midia.preparar()
-if (demo && !banco.um('select 1 from usuarios')) await semear(banco)
+if (demo) await prepararDemo(banco, `${dados}/antes-da-troca-${Date.now()}.db`)
 
 // Conversão interrompida por desligamento não volta sozinha: marca o erro em vez de girar para sempre.
 banco.rodar(`update envios set status = 'erro', erro = 'servidor reiniciou' where status = 'processando'`)
