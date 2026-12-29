@@ -94,7 +94,8 @@
   .tela-feed:has(.com-lado) { --dir: 424px; }
   .cartaz { inset: 24px auto auto calc(var(--meio) - var(--lv) / 2); width: var(--lv); height: var(--av); }
   .palco { inset: 0 0 60px; border-radius: 32px 32px 0 0; }
-  .chao { clip-path: inset(-140px 0 0 round 0 0 32px 32px); }
+  /* 1px para cada lado: sem isso o vídeo aparece como um risco na borda do cartão */
+  .chao { margin-inline: -1px; clip-path: inset(-140px 0 0 round 0 0 32px 32px); }
   .chao .pano path { fill: #FFF; }
   .baixo > .selo { left: 20px; }
   .pe { padding: 28px 22px 20px; gap: 7px; }
