@@ -51,6 +51,8 @@ export function rotasFeed(x: Ctx) {
     return c.json(p)
   })
 
+  r.get('/posts/:id/parecidos', (c) => c.json(q.parecidos(numero(c), c.get('usuario')?.id ?? null)))
+
   r.post('/envios', async (c) => {
     const u = logado(c)
     segurar('envio', u.id)
@@ -69,7 +71,7 @@ export function rotasFeed(x: Ctx) {
     x.midia.enfileirar(async () => {
       try {
         const m = await x.midia.converterVideo(temp, id)
-        const { mudou } = b.rodar(`update envios set status = 'pronto', video = ?, poster = ?, duracao = ? where id = ?`, m.video, m.poster, m.duracao, id)
+        const { mudou } = b.rodar(`update envios set status = 'pronto', video = ?, poster = ?, duracao = ?, mudo = ? where id = ?`, m.video, m.poster, m.duracao, Number(m.mudo), id)
         if (!mudou) await x.midia.apagar(m.video, m.poster)
       } catch (e) {
         console.error('[vídeo] falhou', id, (e as Error).message)

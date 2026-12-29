@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CaretDownIcon, CaretUpIcon, KeyboardIcon, SpeakerHighIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
-import { Link } from 'wouter'
-import { comSom,  corEmCena, curtir, posts, usePost } from '../estado.ts'
+import { comSom, corEmCena, curtir, dizer, posts, usePost } from '../estado.ts'
 import { plural, semMovimento, useLoja, useMidia } from '../util.ts'
 import { Slide, type Painel } from './Slide.tsx'
 import { Comentarios, FolhaComentarios } from './Comentarios.tsx'
 import { DetalheVaga, FolhaVaga } from './Vaga.tsx'
-import { Foto } from './comum.tsx'
+import { SobrePost, VejaTambem } from './Sobre.tsx'
 import { FolhaOpcoes } from './Opcoes.tsx'
 import { FolhaAtalhos } from './Atalhos.tsx'
 
@@ -27,12 +26,8 @@ function Lado({ id, aba, escolher }: { id: number; aba: 'vaga' | 'comentarios' |
       )}
       {qual === 'vaga' && p.vaga ? <div className="lado-rola"><DetalheVaga key={p.vaga.id} vaga={p.vaga} /></div> : (
         <div className="lado-rola">
-          <header className="lado-topo">
-            <Link href={`/u/${p.autor.handle}`} className="pessoa-link"><Foto p={p.autor} largura={48} /><span><b>{p.autor.nome}</b><small>{p.autor.cargo}, {p.autor.cidade}</small></span></Link>
-            <p>{p.legenda}</p>
-            {p.tags.length > 0 && <p className="tags">{p.tags.map((t) => <Link key={t} href={`/busca?q=${encodeURIComponent(t)}`} className="tag">{t}</Link>)}</p>}
-            {p.motivo && <small className="calado">Apareceu porque: {p.motivo.charAt(0).toLowerCase() + p.motivo.slice(1)}</small>}
-          </header>
+          <SobrePost key={p.autor.id} p={p} />
+          <VejaTambem key={`v${id}`} id={id} />
           <h3>{p.comentarios ? plural(p.comentarios, 'comentário', 'comentários') : 'Comentários'}</h3>
           <Comentarios key={id} postId={id} donoId={p.autor.id} aoFechar={() => {}} />
         </div>
@@ -54,6 +49,7 @@ export function Rolo({ itens, inicio = 0, aoMudar, aoChegarPerto, aoRemover, pau
   const [lado, setLado] = useState<{ id: number; aba: 'vaga' | 'comentarios' } | null>(null)
   // Quem passa rápido por dez vídeos não precisa carregar dez listas de comentários.
   const emCena = itens[ativo]?.id ?? 0
+  const mudo = usePost(emCena)?.mudo ?? false
   const [assentado, setAssentado] = useState(emCena)
   useEffect(() => { const r = setTimeout(() => setAssentado(emCena), 200); return () => clearTimeout(r) }, [emCena])
   useEffect(() => { corEmCena.mudar(posts.ler().get(emCena)?.autor.aura ?? null) }, [emCena])
@@ -116,8 +112,8 @@ export function Rolo({ itens, inicio = 0, aoMudar, aoChegarPerto, aoRemover, pau
       <div className="rolo-caixa" ref={caixa} onScroll={medir} tabIndex={-1}>
         {itens.map((it, i) => <Slide key={it.chave} id={it.id} ativo={i === ativo} perto={Math.abs(i - ativo) <= 1} pausado={pausado || painel?.tipo === 'vaga'} abrir={abrir} />)}
       </div>
-      <button className="botao-som" onClick={() => comSom.mudar(!som)} aria-pressed={som} aria-label={som ? 'Tirar o som' : 'Ligar o som'}>
-        {som ? <SpeakerHighIcon weight="fill" /> : <SpeakerSlashIcon weight="fill" />}{!som && <span>Ligar o som</span>}
+      <button className={`botao-som ${mudo ? 'mudo' : ''}`} onClick={() => (mudo ? dizer('Este vídeo não tem som') : comSom.mudar(!som))} aria-pressed={som && !mudo} aria-label={mudo ? 'Este vídeo não tem som' : som ? 'Tirar o som' : 'Ligar o som'} title={mudo ? 'Este vídeo não tem som' : undefined}>
+        {som && !mudo ? <SpeakerHighIcon weight="fill" /> : <SpeakerSlashIcon weight="fill" />}{!som && !mudo && <span>Ligar o som</span>}
       </button>
       <div className="setas">
         <button className="icone" onClick={() => ir(-1)} disabled={ativo === 0} aria-label="Vídeo anterior"><CaretUpIcon weight="bold" /></button>

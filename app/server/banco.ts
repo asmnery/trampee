@@ -212,6 +212,8 @@ export class Banco {
     this.db = new DatabaseSync(caminho)
     this.db.exec('pragma journal_mode = wal; pragma foreign_keys = on; pragma busy_timeout = 4000; pragma synchronous = normal;')
     this.db.exec(ESQUEMA)
+    // Bancos criados antes desta coluna existir.
+    if (!this.db.prepare(`select 1 from pragma_table_info('envios') where name = 'mudo'`).get()) this.db.exec('alter table envios add column mudo integer not null default 0')
   }
 
   private preparar(sql: string) {

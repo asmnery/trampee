@@ -140,3 +140,15 @@
 .teclas kbd { min-width: 34px; padding: 8px 10px; border-radius: 10px; background: rgb(22 24 29 / .08); font: 700 .9375rem/1.1 var(--titulo); text-align: center; }
 /* Quem usa o dedo, ou tem pouca altura, não precisa do botão. */
 @media (pointer: coarse), (max-height: 660px) { .ver-teclas { display: none !important; } }
+
+/* ---------- quem está em cena, ao lado do vídeo ---------- */
+.lado-quem { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -14px -22px 0; padding: 20px 22px 22px; background: var(--aura); border-radius: 0 0 50% 50% / 0 0 18px 18px; }
+.lado:not(:has(.segmento)) { padding-top: 0; } .lado:has(.segmento) .lado-quem { margin-top: 0; border-radius: 22px 22px 50% 50% / 22px 22px 18px 18px; margin-inline: -8px; }
+.lado-quem .pessoa-link b { font: 800 1.25rem/1.1 var(--titulo); font-stretch: 108%; letter-spacing: -.035em; } .lado-quem .pessoa-link small { color: inherit; line-height: 1.25; }
+.lado-manda { display: grid; gap: 8px; } .lado-manda .habilidade { min-height: 40px; padding: 0 12px; background: rgb(22 24 29 / .07); } .lado-manda .habilidade[aria-pressed=true] { background: var(--tinta); }
+.veja { padding-bottom: 20px; margin-bottom: 18px; border-bottom: 2px solid var(--linha); }
+.veja > div { display: flex; gap: 8px; margin: 6px -22px 0; padding: 0 22px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 22px; }
+.veja a { flex: 0 0 104px; display: grid; padding: 5px 5px 10px; border-radius: 18px; background: var(--aura); scroll-snap-align: start; transition: translate .4s var(--mola); } .veja a:hover { translate: 0 -4px; }
+.veja img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 13px; margin-bottom: 7px; } .veja :is(b, small) { padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; line-height: 1.25; } .veja b { font-weight: 700; font-size: .9375rem; }
+.botao-som.mudo { opacity: .55; }
+.slide[data-ativo] :is(.poster, .palco video) { animation: chega .9s var(--sai) both; } @keyframes chega { from { scale: 1.07 } }

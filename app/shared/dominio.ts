@@ -138,6 +138,8 @@ export interface PostDTO {
   video: string | null
   poster: string | null
   duracao: number
+  /** O arquivo não tem faixa de áudio. */
+  mudo: boolean
   status: 'processando' | 'pronto' | 'erro'
   criadoEm: number
   autor: PerfilMini

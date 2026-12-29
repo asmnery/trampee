@@ -122,7 +122,8 @@ export class Midia {
     await executar('ffmpeg', [
       '-nostdin', '-y', '-v', 'error', '-ss', String(Math.min(0.6, duracao / 3)), '-i', video, '-frames:v', '1', '-q:v', '4', poster,
     ], 30_000)
-    return { video: `/midia/u/${id}.mp4`, poster: `/midia/u/${id}.jpg`, duracao }
+    const mudo = !info.streams.some((s: any) => s.codec_type === 'audio')
+    return { video: `/midia/u/${id}.mp4`, poster: `/midia/u/${id}.jpg`, duracao, mudo }
   }
 
   async converterFoto(origem: string) {

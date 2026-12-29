@@ -117,7 +117,7 @@ export class Consultas {
   }
 
   post(id: number, eu: number | null, motivo?: string): PostDTO | null {
-    const p = this.b.um(`select p.*, e.status, e.video, e.poster, e.duracao,
+    const p = this.b.um(`select p.*, e.status, e.video, e.poster, e.duracao, e.mudo,
         (select count(*) from vistas x where x.post_id = p.id) views,
         (select count(*) from curtidas x where x.post_id = p.id) curtidas,
         (select count(*) from comentarios x where x.post_id = p.id) comentarios,
@@ -130,11 +130,22 @@ export class Consultas {
     const vaga = p.vaga_id ? this.b.um('select * from vagas where id = ?', p.vaga_id) : null
     return {
       id: p.id, tipo: p.tipo, legenda: p.legenda, gancho: p.gancho, tags: lista(p.tags), area: p.area,
-      video: p.video, poster: p.poster, duracao: p.duracao, status: p.status, criadoEm: p.criado_em,
+      video: p.video, poster: p.poster, duracao: p.duracao, mudo: !!p.mudo, status: p.status, criadoEm: p.criado_em,
       autor: this.miniPorId(p.autor_id, eu), vaga: vaga ? this.vaga(vaga, eu) : null, valor: p.valor,
       views: p.views, curtidas: p.curtidas, comentarios: p.comentarios, salvos: p.salvos,
       euCurti: !!p.eu_curti, euSalvei: !!p.eu_salvei, motivo,
     }
+  }
+  /** Para continuar vendo: primeiro da mesma pessoa, depois da mesma área, depois o que mais gente viu. */
+  parecidos(id: number, eu: number | null, quantos = 6): PostDTO[] {
+    const p = this.b.um('select autor_id, area from posts where id = ?', id)
+    if (!p) return []
+    return this.posts(this.b.todos(`select p.id from posts p join envios e on e.id = p.envio_id left join vagas v on v.id = p.vaga_id
+      where p.id <> ?1 and e.status = 'pronto' and (p.vaga_id is null or v.aberta = 1)
+        and not exists (select 1 from bloqueios b where (b.usuario_id = ?4 and b.alvo_id = p.autor_id) or (b.alvo_id = ?4 and b.usuario_id = p.autor_id))
+        and not exists (select 1 from denuncias d where d.post_id = p.id and d.por_id = ?4)
+      order by p.autor_id = ?2 desc, p.area = ?3 desc, (select count(*) from vistas x where x.post_id = p.id) desc, p.id desc limit ?5`,
+      id, p.autor_id, p.area, eu ?? 0, quantos).map((l) => l.id), eu)
   }
   posts(ids: number[], eu: number | null) {
     return ids.map((id) => this.post(id, eu)).filter((p): p is PostDTO => !!p)

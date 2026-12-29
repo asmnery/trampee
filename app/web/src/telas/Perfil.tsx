@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'wouter'
-import { CameraIcon, CaretLeftIcon, ChatCircleDotsIcon, CheckIcon, PencilSimpleIcon, PlayIcon, PlusIcon, SealCheckIcon, SignOutIcon } from '@phosphor-icons/react'
+import { CameraIcon, CaretLeftIcon, ChatCircleDotsIcon, PencilSimpleIcon, PlayIcon, SealCheckIcon, SignOutIcon } from '@phosphor-icons/react'
 import { TIPOS_POST, type PerfilDTO, type PostDTO, type VagaDTO } from '../../../shared/dominio.ts'
 import { pedir } from '../api.ts'
-import { carregarSessao, comConta, conversarCom, dizer, escutar, reclamar, sair, usarCor, useEu } from '../estado.ts'
+import { carregarSessao, conversarCom, dizer, escutar, reclamar, sair, usarCor, useEu } from '../estado.ts'
 import { contar, estiloAura, mesAno, useBusca, useTitulo } from '../util.ts'
 import { BotaoSeguir, Carregando, Falhou, Placa, Vazio } from '../pecas/comum.tsx'
 import { Interesse } from '../pecas/Pulo.tsx'
+import { Habilidades } from '../pecas/Sobre.tsx'
 import { CartaoVaga, Taxa } from '../pecas/Vaga.tsx'
 
 export function GradeVideos({ posts, sufixo }: { posts: PostDTO[]; sufixo: string }) {
   return (
-    <div className="grade-videos">
+    <div className={`grade-videos ${posts.length < 3 ? 'poucos' : ''}`}>
       {posts.map((p) => (
         <Link key={p.id} href={`/v/${p.id}?${sufixo}`} className="quadro" style={estiloAura(p.autor.aura)} aria-label={`${TIPOS_POST[p.tipo]}: ${p.gancho || p.legenda.slice(0, 60)}`}>
           {p.poster && <img src={p.poster} alt="" loading="lazy" />}
@@ -49,12 +50,6 @@ function Aberto({ p, mudar, recarregar }: { p: PerfilDTO; mudar: (f: (p: PerfilD
       carregarSessao()
       dizer('Foto nova no perfil')
     } catch (e) { reclamar(e) }
-  }
-  async function confirmar(nome: string, ja: boolean) {
-    if (!comConta('Entre para confirmar habilidades.')) return
-    const por = (v: boolean) => mudar((q) => ({ ...q, habilidades: q.habilidades.map((h) => (h.nome === nome ? { ...h, euConfirmei: v, confirmacoes: h.confirmacoes + (v ? 1 : -1) } : h)) }))
-    por(!ja)
-    try { await pedir(ja ? 'DELETE' : 'PUT', `/perfis/${p.handle}/habilidades/${encodeURIComponent(nome)}`) } catch (e) { por(ja); reclamar(e) }
   }
   async function conversar() {
     const onde = await conversarCom(p.handle)
@@ -99,11 +94,7 @@ function Aberto({ p, mudar, recarregar }: { p: PerfilDTO; mudar: (f: (p: PerfilD
         </header>
 
         {p.habilidades.length > 0 && <section><h2>Manda bem em</h2>
-          <ul className="habilidades">{p.habilidades.map((h) => (
-            <li key={h.nome}>{p.souEu
-              ? <span className="habilidade">{h.nome}{h.confirmacoes > 0 && <small>{h.confirmacoes}</small>}</span>
-              : <button className="habilidade" aria-pressed={h.euConfirmei} title={h.euConfirmei ? 'Você confirmou' : 'Confirmar que manda bem'} onClick={() => confirmar(h.nome, h.euConfirmei)}>{h.euConfirmei ? <CheckIcon weight="bold" /> : <PlusIcon weight="bold" />}{h.nome}{h.confirmacoes > 0 && <small>{h.confirmacoes}</small>}</button>}
-            </li>))}</ul>
+          <Habilidades p={p} mudar={mudar} />
           {!p.souEu && <p className="calado">Já viu trabalhando? Toque na habilidade para confirmar.</p>}</section>}
 
         {p.experiencias.length > 0 && <section><h2>Por onde passou</h2><Experiencias lista={p.experiencias} /></section>}
