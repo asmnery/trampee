@@ -412,3 +412,4 @@ button.habilidade[aria-pressed=true] { background: var(--tinta); color: #FFF; } 
   .duas-colunas .placa.lista { padding-top: 48px; } .conversa > header { padding: 42px 28px 30px; } .conversa .mensagens { padding-top: 56px; }
   .medidas { padding-top: 62px; } .painel .placa { padding-top: 0; } .cadastro .formulario h1 { margin-bottom: 92px; }
 }
+@media (min-width: 960px) { .grade-videos.poucos { grid-template-columns: repeat(auto-fill, minmax(280px, 330px)); } }
