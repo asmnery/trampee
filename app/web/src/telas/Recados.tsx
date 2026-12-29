@@ -10,17 +10,19 @@ import { Interesse } from '../pecas/Pulo.tsx'
 import { DetalheVaga } from '../pecas/Vaga.tsx'
 
 export function Recados() {
-  const { id } = useParams()
+  const { id: pedido } = useParams()
   const largo = useLargo()
   const eu = useEu()!
   const [, ir] = useLocation()
   const pedida = new URLSearchParams(useSearch()).get('aba')
   const aba = pedida === 'interesses' || pedida === 'avisos' ? pedida : 'conversas'
-  const setAba = (a: 'conversas' | 'interesses' | 'avisos') => ir(`/recados${id ? `/${id}` : ''}${a === 'conversas' ? '' : `?aba=${a}`}`, { replace: true })
   const conversas = useBusca(() => pedir<ConversaDTO[]>('GET', '/conversas'), [eu.id])
+  // No computador há lugar para as duas colunas: a conversa mais recente já vem aberta.
+  const id = pedido ?? (largo && aba === 'conversas' && conversas.dados?.length ? String(conversas.dados[0].id) : undefined)
+  const setAba = (a: 'conversas' | 'interesses' | 'avisos') => ir(`/recados${pedido ? `/${pedido}` : ''}${a === 'conversas' ? '' : `?aba=${a}`}`, { replace: true })
   useTitulo('Recados')
   useEffect(() => escutar('mensagem', () => conversas.recarregar(true)), [conversas.recarregar])
-  if (id && !largo) return <Conversa key={id} id={Number(id)} />
+  if (pedido && !largo) return <Conversa key={id} id={Number(id)} />
   return (
     <main className="tela duas-colunas">
       <section className="coluna-lista">
