@@ -16,9 +16,9 @@ let preso = false
 addEventListener('pointerdown', () => { preso = false }, true)
 addEventListener('click', (e) => { if (!preso || e.detail === 0) return; preso = false; e.preventDefault(); e.stopPropagation() }, true)
 
-/** O símbolo da marca: alguém no ar e o pano que jogou. */
+/** O Tezinho: um "t" em que a trave é o pano, e alguém pulando na ponta dela. */
 export const Simbolo = ({ className = '' }: { className?: string }) => (
-  <svg className={`simbolo ${className}`} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.4" r="4.4" /><path d="M2.2 13.4c2.6 5.2 6 7.6 9.8 7.6s7.2-2.4 9.8-7.6" /></svg>
+  <svg className={`simbolo ${className}`} viewBox="0 0 100 100" aria-hidden="true"><path className="haste" d="M43 15v49c0 14 8 20 22 20" /><path className="pano-t" d="M14 34c9 8 18 11 29 11s28-3 43-13" /><circle cx="74" cy="14" r="10" /></svg>
 )
 export const Marca = () => <><Simbolo /><span>{NOME.toLowerCase()}</span></>
 

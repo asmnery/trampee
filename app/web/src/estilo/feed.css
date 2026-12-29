@@ -84,9 +84,9 @@
 .fantasma .palco { inset: 0; background: var(--fundo); display: grid; place-items: center; }
 .fantasma .palco::after { content: none; }
 .fantasma .simbolo { width: 84px; height: 84px; color: var(--tinta); overflow: visible; }
-.fantasma circle, .abertura circle { animation: salta .5s cubic-bezier(.2, .6, .5, 1) infinite alternate; } .fantasma .simbolo path, .abertura path { transform-origin: 50% 13px; animation: afunda .5s cubic-bezier(.2, .6, .5, 1) infinite alternate; }
-@keyframes salta { from { transform: translateY(6px) } to { transform: translateY(-9px) } }
-@keyframes afunda { from { transform: scaleY(1.25) } to { transform: scaleY(.55) } }
+.fantasma circle, .abertura circle { animation: salta .5s cubic-bezier(.2, .6, .5, 1) infinite alternate; } .simbolo:is(.fantasma *, .abertura *) .pano-t { transform-origin: 43px 38px; animation: afunda .5s cubic-bezier(.2, .6, .5, 1) infinite alternate; }
+@keyframes salta { from { transform: translateY(3px) } to { transform: translateY(-24px) } }
+@keyframes afunda { from { transform: rotate(5deg) } to { transform: rotate(-5deg) } }
 @media (max-height: 700px) and (max-width: 959px) { .acoes { gap: 7px; } .acoes svg { width: 27px; height: 27px; } .acoes i { height: 32px; } .gancho { font-size: 1.375rem; } .pe .salario { font-size: 2.125rem; } .pe-texto { display: none; } .pe-botoes :is(.botao, .botao-pulo) { min-height: 46px; } }
 
 @media (min-width: 960px) {

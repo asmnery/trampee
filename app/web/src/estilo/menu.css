@@ -5,7 +5,7 @@
 .marca { display: inline-flex; align-items: center; gap: 8px; font: 800 1.625rem/1 var(--titulo); font-stretch: 116%; letter-spacing: -.045em; }
 .marca .simbolo { width: 32px; height: 32px; }
 .marca:hover circle { animation: pulinho .6s cubic-bezier(.3, 0, .7, 1) infinite alternate; }
-@keyframes pulinho { from { translate: 0 1px } to { translate: 0 -3px } }
+@keyframes pulinho { from { translate: 0 2px } to { translate: 0 -13px } }
 .menu-app .marca, .menu-app .sub-abas, .menu-app .so-largo { display: none; }
 .item { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; height: 58px; border-radius: 16px; font-weight: 600; font-size: .6875rem; line-height: 1; color: rgb(22 24 29 / .72); transition: color .25s, background .25s; }
 .item > svg { width: 26px; height: 26px; transition: scale .35s var(--mola); }
