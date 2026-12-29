@@ -1,0 +1,40 @@
+/* ---------- a marca ---------- */
+.simbolo circle { fill: currentColor; }
+.simbolo path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; }
+
+/* ---------- segurar e pular ---------- */
+.botao-pulo { position: relative; isolation: isolate; flex: 1 1 auto; min-height: 52px; padding: 0 16px; border-radius: var(--r); overflow: hidden; background: var(--tinta); color: #FFF; font: 700 1rem/1 var(--titulo); font-stretch: 106%; letter-spacing: -.012em; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; transition: transform .5s var(--mola); }
+.botao-pulo.grande { width: 100%; min-height: 64px; border-radius: 21px; font-size: 1.125rem; }
+.botao-pulo > span { display: flex; align-items: center; justify-content: center; }
+.botao-pulo.carregando { transform: translateY(9px) scale(1.03, .84); transition: transform var(--tempo) cubic-bezier(.3, .6, .5, 1); }
+.botao-pulo.carregando > .carga { position: absolute; inset: 0; background: #FFF; color: var(--tinta); animation: encher var(--tempo) linear both; }
+.botao-pulo.grande.carregando > .carga { background: var(--aura); }
+.botao-pulo.mandando { opacity: .8; }
+.botao-pulo.dica { animation: chacoalha .4s; }
+@keyframes encher { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+@keyframes chacoalha { 25% { translate: 0 6px } 55% { translate: 0 -5px } 80% { translate: 0 2px } }
+@media (hover: hover) { .botao-pulo:not(.carregando):hover { transform: scale(1.02); } }
+.botao.pulo-feito { flex: 1 1 auto; min-height: 52px; }
+
+/* ---------- interesse enviado ---------- */
+.voador { position: absolute; left: 0; top: 0; will-change: transform; }
+.aviso-pulo { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--tinta); background: none; pointer-events: none; overflow: hidden; }
+.aviso-pulo:popover-open { animation: apaga 1.9s both; }
+.aviso-pulo::before { content: ''; position: absolute; inset: 0; background: color-mix(in oklab, var(--aura) 28%, #FFF); }
+.enviado { position: absolute; inset: 0; }
+.enviado-texto { position: absolute; inset: calc(50% + 96px) 24px auto; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.enviado-texto b { font: 800 2.25rem/1 var(--titulo); font-stretch: 112%; letter-spacing: -.04em; text-wrap: balance; animation: surge .5s .1s var(--mola) both; }
+.enviado-texto p { max-width: 300px; font-size: 1.0625rem; font-weight: 500; animation: surge .5s .18s var(--mola) both; }
+@keyframes apaga { 0% { transform: translateY(100%) } 12%, 86% { transform: none; opacity: 1 } 100% { transform: none; opacity: 0 } }
+@keyframes surge { from { transform: translateY(30px); opacity: 0 } }
+
+/* ---------- deu match ---------- */
+.match { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--tinta); overflow: hidden; background: none; }
+.match[open] { animation: some .2s reverse; }
+.match::backdrop { background: none; }
+.match-tela { position: absolute; inset: 0; background: color-mix(in oklab, var(--aura) 26%, #FFF); }
+.match-texto { position: absolute; left: 50%; translate: -50%; top: calc(min(42dvh, 400px) + 104px); display: grid; justify-items: center; gap: 12px; width: min(420px, calc(100% - 40px)); text-align: center; }
+.match h2 { font-size: clamp(3.25rem, 15.5vw, 5.25rem); line-height: .92; letter-spacing: -.055em; animation: surge .6s .5s var(--mola) both; white-space: nowrap; }
+.match p { margin-bottom: 10px; font-size: 1.125rem; max-width: 300px; font-weight: 500; animation: surge .6s .58s var(--mola) both; }
+.match .botao { width: 100%; animation: surge .6s .66s var(--mola) both; }
+@media (max-height: 700px) { .match-texto { gap: 8px; top: calc(42dvh + 78px); } .match p { margin: 0; font-size: 1rem; } .match .botao { min-height: 50px; } .match h2 { font-size: 2.75rem; } }

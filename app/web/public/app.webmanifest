@@ -1,0 +1,16 @@
+{
+  "name": "Trampee",
+  "short_name": "Trampee",
+  "description": "Mostre o que você faz.",
+  "lang": "pt-BR",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#FFCB1F",
+  "theme_color": "#FFCB1F",
+  "icons": [
+    { "src": "/app/icone.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/app/icone-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/app/icone-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

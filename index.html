@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trampee: mostre o que você faz</title>
+<meta name="description" content="A rede de trabalho em vídeo curto. Você mostra o que faz, a empresa mostra o salário, e a conversa abre quando os dois querem.">
+<meta name="theme-color" content="#FFCB1F">
+<meta property="og:title" content="Trampee: mostre o que você faz">
+<meta property="og:description" content="A rede de trabalho em vídeo curto, com salário na tela.">
+<meta property="og:image" content="assets/og-cover.jpg">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-192.png">
+<link rel="preload" href="assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" class="moldes" aria-hidden="true"><symbol id="simbolo" viewBox="0 0 24 24"><circle cx="12" cy="6.4" r="4.4" fill="currentColor"/><path d="M2.2 13.4c2.6 5.2 6 7.6 9.8 7.6s7.2-2.4 9.8-7.6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol></svg>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Trampee, início"><svg><use href="#simbolo"/></svg><span>trampee</span></a>
+  <nav aria-label="Principal">
+    <a href="#vagas">Vagas</a>
+    <a href="#match">Match</a>
+    <a href="#empresas">Empresas</a>
+  </nav>
+  <a class="botao" data-rota="/">Abrir o app</a>
+</header>
+
+<main>
+<section class="inicio" id="inicio">
+  <div class="inicio-texto">
+    <h1>Mostre o que você faz</h1>
+    <p>A rede de trabalho em vídeo curto. Você mostra seu trampo, a empresa mostra o salário, e a conversa abre quando os dois querem.</p>
+    <div class="botoes"><a class="botao grande" data-rota="/">Ver os vídeos</a><a class="botao claro grande" data-rota="/cadastro">Criar meu perfil</a></div>
+  </div>
+  <div class="cama-elastica" id="cama">
+    <svg class="pano" aria-hidden="true"><path/></svg>
+    <button class="cartao" style="--cor:#FF8DBB" aria-label="Cida, confeiteira. Toque para pular"><video src="assets/videos/cida-bolo.mp4" poster="assets/videos/cida-bolo.webp" muted loop playsinline preload="metadata"></video><b>Cida<small>Confeiteira</small></b></button>
+    <button class="cartao" style="--cor:#FFCB1F" aria-label="Jonas, eletricista. Toque para pular"><video src="assets/videos/jonas-quadro.mp4" poster="assets/videos/jonas-quadro.webp" muted loop playsinline preload="metadata"></video><b>Jonas<small>Eletricista</small></b></button>
+    <button class="cartao" style="--cor:#4FD184" aria-label="Rodrigo, marketing. Toque para pular"><video src="assets/videos/rodrigo-freela.mp4" poster="assets/videos/rodrigo-freela.webp" muted loop playsinline preload="metadata"></video><b>Rodrigo<small>Marketing</small></b></button>
+    <button class="cartao so-largo" style="--cor:#6BB0FF" aria-label="Tainá, soldadora. Toque para pular"><video src="assets/videos/taina-solda.mp4" poster="assets/videos/taina-solda.webp" muted loop playsinline preload="metadata"></video><b>Tainá<small>Soldadora</small></b></button>
+    <button class="cartao so-largo" style="--cor:#FF7060" aria-label="Wellington, barbeiro. Toque para pular"><video src="assets/videos/well-degrade.mp4" poster="assets/videos/well-degrade.webp" muted loop playsinline preload="metadata"></video><b>Wellington<small>Barbeiro</small></b></button>
+  </div>
+</section>
+
+<section class="faixa grave" style="--cor:#FF9340">
+  <svg class="pano" aria-hidden="true"><path/></svg>
+  <div class="dentro duas">
+    <div class="texto">
+      <h2>25 segundos valem mais que duas páginas</h2>
+      <p>Você não precisa saber falar para a câmera. O app diz o que filmar enquanto você grava, e o seu trabalho faz o resto.</p>
+      <ol class="roteiro" id="roteiro">
+        <li data-seg="3"><b>3 s</b>Comece com a mão já trabalhando</li>
+        <li data-seg="10"><b>10 s</b>Mostre a parte mais difícil</li>
+        <li data-seg="7"><b>7 s</b>Conte um detalhe que só quem faz sabe</li>
+        <li data-seg="5"><b>5 s</b>Termine com tudo pronto</li>
+      </ol>
+    </div>
+    <div class="gravando">
+      <video src="assets/videos/marli-costura.mp4" poster="assets/videos/marli-costura.webp" muted loop playsinline preload="metadata"></video>
+      <div class="trechos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p id="deixa" aria-hidden="true">Comece com a mão já trabalhando</p>
+      <span class="rec" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="vagas" style="--cor:#6BB0FF">
+  <svg class="pano" aria-hidden="true"><path/></svg>
+  <div class="dentro">
+    <div class="texto largo">
+      <h2>Vaga sem salário não entra</h2>
+      <p>O valor aparece antes de tudo. E a empresa promete um prazo para responder: se não cumprir, todo candidato vê.</p>
+    </div>
+    <div class="vagas">
+      <a data-rota="/vagas" style="--cor:#FFFFFF"><img src="assets/videos/taina-solda.webp" alt="" loading="lazy"><strong><small>R$</small>4.200 <small>a</small> 5.600</strong><b>Soldador(a) naval</b><span>Itajaí, SC, CLT</span><em>Responde em 5 dias</em></a>
+      <a data-rota="/vagas" style="--cor:#FFCB1F"><img src="assets/videos/jonas-dica.webp" alt="" loading="lazy"><strong><small>R$</small>2.900 <small>a</small> 3.800</strong><b>Instalador(a) de painel solar</b><span>Recife, PE, CLT</span><em>Responde em 3 dias</em></a>
+      <a data-rota="/vagas" style="--cor:#FF8DBB"><img src="assets/videos/cida-bolo.webp" alt="" loading="lazy"><strong><small>R$</small>2.600 <small>a</small> 3.300</strong><b>Confeiteiro(a) de vitrine</b><span>Belo Horizonte, MG, CLT</span><em>Responde em 5 dias</em></a>
+    </div>
+    <a class="botao grande" data-rota="/vagas">Ver todas as vagas</a>
+  </div>
+</section>
+
+<section class="faixa match" id="match" style="--cor:#4FD184">
+  <svg class="pano" aria-hidden="true"><path/></svg>
+  <div class="dentro centro">
+    <h2 id="match-titulo" aria-live="polite">Segure, solte, deu match</h2>
+    <p id="match-texto">Gostou do trabalho de alguém? Segure o botão. Se a outra pessoa também quiser, a conversa abre. Ninguém recebe mensagem de estranho.</p>
+    <button class="botao grande segura" id="segura"><span>Segure aqui</span><i aria-hidden="true">Segure aqui</i></button>
+    <div class="cama-elastica pula-dois" id="dupla"><svg class="pano" aria-hidden="true"><path/></svg>
+      <img src="assets/fotos/davi.barista.webp" alt="Davi, barista" class="bola"><img src="assets/fotos/cida.moraes.webp" alt="Cida, confeiteira" class="bola"></div>
+  </div>
+</section>
+
+<section class="faixa trampos" style="--cor:#FF8DBB">
+  <svg class="pano" aria-hidden="true"><path/></svg>
+  <div class="dentro duas">
+    <div class="texto">
+      <h2 class="menor">Cabe todo trampo</h2>
+      <ul id="trampos">
+        <li><button data-v="taina-solda">Solda</button></li>
+        <li><button data-v="marli-costura">Costura</button></li>
+        <li><button data-v="davi-cafe">Café</button></li>
+        <li><button data-v="jonas-quadro">Elétrica</button></li>
+        <li><button data-v="felipe-rotina">Código</button></li>
+        <li><button data-v="well-degrade">Barba</button></li>
+        <li><button data-v="mel-portfolio">Design</button></li>
+      </ul>
+    </div>
+    <div class="tela-trampo"><video id="video-trampo" src="assets/videos/taina-solda.mp4" poster="assets/videos/taina-solda.webp" muted loop playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="faixa" id="empresas" style="--cor:#C5DF3C">
+  <svg class="pano" aria-hidden="true"><path/></svg>
+  <div class="dentro">
+    <div class="texto largo">
+      <h2>Contrate vendo a pessoa trabalhar</h2>
+      <p>Publique a vaga com um vídeo do lugar e da equipe. Os candidatos chegam em vídeo, com o que cada um já sabe fazer ao lado.</p>
+      <a class="botao grande" data-rota="/cadastro">Publicar uma vaga</a>
+    </div>
+    <img class="painel" src="assets/triagem.webp" width="1440" height="860" alt="Tela do Trampee em que a empresa assiste ao vídeo de cada candidato e vê o que combina com a vaga" loading="lazy">
+  </div>
+</section>
+
+<section class="faixa fim" id="fim" style="--cor:#FFCB1F">
+  <svg class="pano" aria-hidden="true"><path/></svg>
+  <div class="dentro centro">
+    <h2>Pula pra dentro</h2>
+    <p>Um minuto para criar o perfil. O primeiro vídeo pode ser o que você está fazendo agora.</p>
+    <a class="botao grande" data-rota="/cadastro">Criar meu perfil</a>
+  </div>
+  <div class="cama-elastica" id="turma"><svg class="pano" aria-hidden="true"><path/></svg></div>
+</section>
+</main>
+
+<footer>
+  <span class="marca"><svg><use href="#simbolo"/></svg><span>trampee</span></span>
+  <p>As pessoas, empresas e vagas mostradas aqui são personagens criados para a demonstração.</p>
+</footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>

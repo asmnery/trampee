@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Trampee: mostre o que você faz</title>
+    <meta name="description" content="A rede profissional de vídeos curtos. Mostre o que você faz, veja vagas com salário na tela e dê match com quem quer trabalhar com você." />
+    <meta name="theme-color" content="#FFCB1F" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icone-192.png" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #FFCB1F; }
+      .abertura { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #FFCB1F; }
+      .abertura svg { width: 104px; height: 104px; color: #16181D; overflow: visible; }
+      .simbolo circle { fill: currentColor; } .simbolo path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; }
+    </style>
+  </head>
+  <body>
+    <div id="raiz"><div class="abertura"><svg class="simbolo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.4" r="4.4" /><path d="M2.2 13.4c2.6 5.2 6 7.6 9.8 7.6s7.2-2.4 9.8-7.6" /></svg></div></div>
+    <script type="module" src="/src/principal.tsx"></script>
+  </body>
+</html>

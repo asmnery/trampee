@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dados/
+app/demo/_blender/
+*.log
+.env
+.env.*
+.vercel/
+.DS_Store
+Thumbs.db

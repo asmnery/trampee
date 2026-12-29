@@ -1,0 +1,38 @@
+{
+  "name": "trampee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rede social de trabalho em vídeo vertical",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "servidor": "node --disable-warning=ExperimentalWarning server/index.ts",
+    "build": "vite build",
+    "iniciar": "npm run build && npm run servidor",
+    "semente": "node --disable-warning=ExperimentalWarning server/semente.ts",
+    "tipos": "tsc --noEmit",
+    "teste": "node --disable-warning=ExperimentalWarning --test \"tests/*.test.ts\"",
+    "celular": "npm run build && node --disable-warning=ExperimentalWarning scripts/celular.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@hono/node-server": "^2.2.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "hono": "^5.0.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wouter": "^3.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
