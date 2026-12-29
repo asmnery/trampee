@@ -104,7 +104,12 @@ const arrumar = (c) => setInterval(() => { if (vista.has(c)) for (const b of c.c
     const antes = oque.offsetWidth
     oque.replaceChildren(...[...d.oque].map((letra, k) => Object.assign(document.createElement('i'), { textContent: letra, style: `--i:${k}` })))
     if (!calmo()) oque.animate([{ width: `${antes}px`, transform: 'scale(1.05, .8)' }, { width: `${oque.offsetWidth}px`, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.34, 1.7, .56, 1)' })
-    if (pulando && !calmo()) { c.corpos[i].vy = innerWidth < 821 ? -620 : -980; c.mexer() }
+    if (pulando && !calmo()) {
+      // Pula até logo abaixo do texto: ninguém lê com um cartão passando atrás.
+      const b = c.corpos[i]
+      const livre = b.y - b.ry - (q('.inicio-texto p').getBoundingClientRect().bottom - caixa.getBoundingClientRect().top)
+      b.vy = -Math.sqrt(4800 * Math.min(260, Math.max(24, livre))); c.mexer()
+    }
   }
   entrar(vez, false)
   cartoes.forEach((el, i) => el.addEventListener('click', () => entrar(i, false)))
