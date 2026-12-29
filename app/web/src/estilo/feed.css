@@ -131,3 +131,12 @@
 @media (min-width: 960px) and (max-width: 1199px) { .abas-feed { display: flex; inset-inline: calc(var(--esq) + 18px) auto; top: 22px; flex-direction: column; color: var(--tinta); } .abas-feed button { text-align: left; min-height: 42px; text-shadow: none; } .abas-feed button[aria-current=true]::after { left: 11px; bottom: 0; border-color: var(--tinta); } }
 @media (min-width: 960px) and (max-height: 740px) { .acoes i, .setas .icone { width: 46px; height: 46px; } .acoes { gap: 8px; } .setas { gap: 6px; } }
 @media (max-width: 959px) { .cartaz:has(.pe.aberto) .acoes { opacity: 0; pointer-events: none; } .acoes { transition: opacity .2s; } }
+
+/* ---------- atalhos do teclado ---------- */
+.teclas { display: grid; }
+.teclas > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
+.teclas > div + div { border-top: 2px solid var(--linha); }
+.teclas dd { display: flex; gap: 6px; }
+.teclas kbd { min-width: 34px; padding: 8px 10px; border-radius: 10px; background: rgb(22 24 29 / .08); font: 700 .9375rem/1.1 var(--titulo); text-align: center; }
+/* Quem usa o dedo, ou tem pouca altura, não precisa do botão. */
+@media (pointer: coarse), (max-height: 660px) { .ver-teclas { display: none !important; } }

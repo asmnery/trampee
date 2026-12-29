@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CaretDownIcon, CaretUpIcon, SpeakerHighIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretUpIcon, KeyboardIcon, SpeakerHighIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
 import { Link } from 'wouter'
 import { comSom,  corEmCena, curtir, posts, usePost } from '../estado.ts'
 import { plural, semMovimento, useLoja, useMidia } from '../util.ts'
@@ -8,6 +8,7 @@ import { Comentarios, FolhaComentarios } from './Comentarios.tsx'
 import { DetalheVaga, FolhaVaga } from './Vaga.tsx'
 import { Foto } from './comum.tsx'
 import { FolhaOpcoes } from './Opcoes.tsx'
+import { FolhaAtalhos } from './Atalhos.tsx'
 
 export interface Item { chave: string; id: number }
 
@@ -47,6 +48,7 @@ export function Rolo({ itens, inicio = 0, aoMudar, aoChegarPerto, aoRemover, pau
   const caixa = useRef<HTMLDivElement>(null)
   const [ativo, setAtivo] = useState(inicio)
   const [painel, setPainel] = useState<{ id: number; tipo: Painel } | null>(null)
+  const [atalhos, setAtalhos] = useState(false)
   const som = useLoja(comSom)
   const comLado = useMidia('(min-width: 1240px)')
   const [lado, setLado] = useState<{ id: number; aba: 'vaga' | 'comentarios' } | null>(null)
@@ -98,6 +100,7 @@ export function Rolo({ itens, inicio = 0, aoMudar, aoChegarPerto, aoRemover, pau
       const faz: Record<string, () => void> = {
         ArrowDown: () => ir(1), j: () => ir(1), PageDown: () => ir(1), ArrowUp: () => ir(-1), k: () => ir(-1), PageUp: () => ir(-1),
         m: () => comSom.mudar((s) => !s), l: () => id && curtir(id), c: () => id && abrir(id, 'comentarios'),
+        '?': () => setAtalhos(true),
       }
       if (faz[e.key]) { e.preventDefault(); faz[e.key]() }
     }
@@ -119,10 +122,12 @@ export function Rolo({ itens, inicio = 0, aoMudar, aoChegarPerto, aoRemover, pau
       <div className="setas">
         <button className="icone" onClick={() => ir(-1)} disabled={ativo === 0} aria-label="Vídeo anterior"><CaretUpIcon weight="bold" /></button>
         <button className="icone" onClick={() => ir(1)} disabled={ativo >= itens.length - 1} aria-label="Próximo vídeo"><CaretDownIcon weight="bold" /></button>
+        <button className="icone ver-teclas" onClick={() => setAtalhos(true)} aria-label="Atalhos do teclado" title="Atalhos do teclado"><KeyboardIcon /></button>
       </div>
       {comLado && <Lado id={assentado} aba={lado?.id === assentado ? lado.aba : null} escolher={(aba) => setLado({ id: assentado, aba })} />}
       <FolhaComentarios postId={painel?.tipo === 'comentarios' ? painel.id : null} aoFechar={fechar} />
       <FolhaVaga vaga={painel?.tipo === 'vaga' ? p?.vaga ?? null : null} aoFechar={fechar} />
+      <FolhaAtalhos aberta={atalhos} aoFechar={() => setAtalhos(false)} />
       <FolhaOpcoes post={painel?.tipo === 'opcoes' ? p ?? null : null} aoFechar={fechar} aoRemover={aoRemover} />
     </div>
   )
