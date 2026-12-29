@@ -108,6 +108,19 @@ export const Slide = memo(function Slide({ id, ativo, perto, pausado, abrir }: {
   useEffect(() => { if (v.current) v.current.muted = !som }, [som])
   useEffect(() => { if (v.current) v.current.playbackRate = rapido ? 2 : 1 }, [rapido])
 
+  // Espaço pausa e continua. Com o foco num botão ou campo, o espaço é dele.
+  useEffect(() => {
+    if (!ativo || pausado) return
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== ' ' || e.repeat || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return
+      if ((e.target as HTMLElement).closest('button, a, textarea, select, input:not([type=range])')) return
+      e.preventDefault()
+      setParado((q) => !q)
+    }
+    addEventListener('keydown', tecla)
+    return () => removeEventListener('keydown', tecla)
+  }, [ativo, pausado])
+
   // O pano só existe para o vídeo em cena. A bolinha rola por ele conforme o vídeo anda.
   useEffect(() => {
     if (!ativo || !svg.current) return
