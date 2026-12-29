@@ -15,11 +15,18 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<svg width="0" height="0" class="moldes" aria-hidden="true"><symbol id="simbolo" viewBox="0 0 24 24"><circle cx="12" cy="6.4" r="4.4" fill="currentColor"/><path d="M2.2 13.4c2.6 5.2 6 7.6 9.8 7.6s7.2-2.4 9.8-7.6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol></svg>
+<svg width="0" height="0" class="moldes" aria-hidden="true">
+  <symbol id="simbolo" viewBox="0 0 24 24"><circle cx="12" cy="6.4" r="4.4" fill="currentColor"/><path d="M2.2 13.4c2.6 5.2 6 7.6 9.8 7.6s7.2-2.4 9.8-7.6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-gosta" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21S2.5 15.6 2.5 8.9A5 5 0 0 1 12 6.6a5 5 0 0 1 9.5 2.3C21.5 15.6 12 21 12 21z"/></symbol>
+  <symbol id="i-fala" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.9 13.3L3 21l4.7-1.1A9 9 0 1 0 12 3z"/></symbol>
+  <symbol id="i-guarda" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.4L5 21V4a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
 <header class="topo">
   <a href="#inicio" class="marca" aria-label="Trampee, início"><svg><use href="#simbolo"/></svg><span>trampee</span></a>
   <nav aria-label="Principal">
+    <a href="#feed">O feed</a>
     <a href="#vagas">Vagas</a>
     <a href="#match">Match</a>
     <a href="#empresas">Empresas</a>
@@ -30,26 +37,47 @@
 <main>
 <section class="inicio" id="inicio">
   <div class="inicio-texto">
-    <h1>Mostre o que você faz</h1>
+    <h1 aria-label="Mostre o que você faz"><span aria-hidden="true">Mostre o <em id="oque">café</em><br> que você faz</span></h1>
     <p>A rede de trabalho em vídeo curto. Você mostra seu trampo, a empresa mostra o salário, e a conversa abre quando os dois querem.</p>
-    <div class="botoes"><a class="botao grande" data-rota="/">Ver os vídeos</a><a class="botao claro grande" data-rota="/cadastro">Criar meu perfil</a></div>
+    <div class="botoes"><a class="botao grande" data-rota="/">Ver os vídeos</a><a class="botao claro grande" data-rota="/cadastro">Criar meu perfil</a><a class="botao grande so-sem-app" href="#feed">Ver como funciona</a></div>
   </div>
   <div class="cama-elastica" id="cama">
     <svg class="pano" aria-hidden="true"><path/></svg>
-    <button class="cartao" style="--cor:#FF8DBB" aria-label="Cida, confeiteira. Toque para pular"><video src="assets/videos/cida-bolo.mp4" poster="assets/videos/cida-bolo.webp" muted loop playsinline preload="metadata"></video><b>Cida<small>Confeiteira</small></b></button>
-    <button class="cartao" style="--cor:#FFCB1F" aria-label="Jonas, eletricista. Toque para pular"><video src="assets/videos/jonas-quadro.mp4" poster="assets/videos/jonas-quadro.webp" muted loop playsinline preload="metadata"></video><b>Jonas<small>Eletricista</small></b></button>
-    <button class="cartao" style="--cor:#4FD184" aria-label="Rodrigo, marketing. Toque para pular"><video src="assets/videos/rodrigo-freela.mp4" poster="assets/videos/rodrigo-freela.webp" muted loop playsinline preload="metadata"></video><b>Rodrigo<small>Marketing</small></b></button>
-    <button class="cartao so-largo" style="--cor:#6BB0FF" aria-label="Tainá, soldadora. Toque para pular"><video src="assets/videos/taina-solda.mp4" poster="assets/videos/taina-solda.webp" muted loop playsinline preload="metadata"></video><b>Tainá<small>Soldadora</small></b></button>
-    <button class="cartao so-largo" style="--cor:#FF7060" aria-label="Wellington, barbeiro. Toque para pular"><video src="assets/videos/well-degrade.mp4" poster="assets/videos/well-degrade.webp" muted loop playsinline preload="metadata"></video><b>Wellington<small>Barbeiro</small></b></button>
+    <button class="cartao so-largo" data-oque="código" data-fundo="#6BB0FF" data-pano="#3FD2CB" aria-label="Felipe, programador. Toque para pular"><video src="assets/videos/felipe-deploy.mp4" poster="assets/videos/felipe-deploy.webp" muted loop playsinline preload="metadata"></video><b>Felipe<small>Programador</small></b></button>
+    <button class="cartao" data-oque="bolinho" data-fundo="#FF8DBB" data-pano="#FF7060" aria-label="Bia, confeiteira. Toque para pular"><video src="assets/videos/bia-cupcake.mp4" poster="assets/videos/bia-cupcake.webp" muted loop playsinline preload="metadata"></video><b>Bia<small>Confeiteira</small></b></button>
+    <button class="cartao" data-oque="café" data-fundo="#FFCB1F" data-pano="#FF9340" aria-label="Davi, barista. Toque para pular"><video src="assets/videos/davi-cafe.mp4" poster="assets/videos/davi-cafe.webp" muted loop playsinline preload="metadata"></video><b>Davi<small>Barista</small></b></button>
+    <button class="cartao" data-oque="vaso" data-fundo="#C5DF3C" data-pano="#4FD184" aria-label="Neide, ceramista. Toque para pular"><video src="assets/videos/neide-barro.mp4" poster="assets/videos/neide-barro.webp" muted loop playsinline preload="metadata"></video><b>Neide<small>Ceramista</small></b></button>
+    <button class="cartao so-largo" data-oque="drink" data-fundo="#FF9340" data-pano="#FFCB1F" aria-label="Igor, bartender. Toque para pular"><video src="assets/videos/igor-drink.mp4" poster="assets/videos/igor-drink.webp" muted loop playsinline preload="metadata"></video><b>Igor<small>Bartender</small></b></button>
   </div>
 </section>
 
-<section class="faixa grave" style="--cor:#FF9340">
+<section class="faixa" id="feed" style="--cor:#4FD184">
+  <svg class="pano" aria-hidden="true"><path/></svg>
+  <div class="dentro duas invertida">
+    <div class="celular" id="celular">
+      <div class="cel-rolo" tabindex="0" role="region" aria-label="Exemplo do feed. Role para ver mais">
+        <article data-cor="#4FD184" style="--pele:#4FD184"><video src="assets/videos/marli-horta.mp4" poster="assets/videos/marli-horta.webp" muted loop playsinline preload="metadata"></video><div class="cel-pe"><strong>Quinta é dia de colher</strong><p><b>Marli Schneider</b> Agricultora</p><span>Tenho interesse</span></div><ul aria-hidden="true"><li><svg><use href="#i-gosta"/></svg>214</li><li><svg><use href="#i-fala"/></svg>18</li><li><svg><use href="#i-guarda"/></svg>40</li></ul></article>
+        <article data-cor="#FF7060" style="--pele:#FF7060"><video src="assets/videos/duda-make.mp4" poster="assets/videos/duda-make.webp" muted loop playsinline preload="none"></video><div class="cel-pe"><strong>Do rosto limpo ao palco</strong><p><b>Duda Martins</b> Maquiadora</p><span>Tenho interesse</span></div><ul aria-hidden="true"><li><svg><use href="#i-gosta"/></svg>386</li><li><svg><use href="#i-fala"/></svg>27</li><li><svg><use href="#i-guarda"/></svg>91</li></ul></article>
+        <article data-cor="#FF9340" style="--pele:#FF9340"><video src="assets/videos/fornobento-vaga.mp4" poster="assets/videos/fornobento-vaga.webp" muted loop playsinline preload="none"></video><div class="cel-pe"><strong><small>R$</small> 2.900 a 3.700</strong><p><b>Forno Bento</b> Padeiro(a), Belo Horizonte</p><span>Tenho interesse</span></div><ul aria-hidden="true"><li><svg><use href="#i-gosta"/></svg>158</li><li><svg><use href="#i-fala"/></svg>32</li><li><svg><use href="#i-guarda"/></svg>120</li></ul></article>
+        <article data-cor="#6BB0FF" style="--pele:#6BB0FF"><video src="assets/videos/well-degrade.mp4" poster="assets/videos/well-degrade.webp" muted loop playsinline preload="none"></video><div class="cel-pe"><strong>“Só aparar”, ele disse</strong><p><b>Wellington Paiva</b> Barbeiro</p><span>Tenho interesse</span></div><ul aria-hidden="true"><li><svg><use href="#i-gosta"/></svg>441</li><li><svg><use href="#i-fala"/></svg>53</li><li><svg><use href="#i-guarda"/></svg>66</li></ul></article>
+        <article data-cor="#C5DF3C" style="--pele:#C5DF3C"><video src="assets/videos/lorena-analogica.mp4" poster="assets/videos/lorena-analogica.webp" muted loop playsinline preload="none"></video><div class="cel-pe"><strong>Só tenho 12 chances</strong><p><b>Lorena Dutra</b> Fotógrafa</p><span>Tenho interesse</span></div><ul aria-hidden="true"><li><svg><use href="#i-gosta"/></svg>297</li><li><svg><use href="#i-fala"/></svg>21</li><li><svg><use href="#i-guarda"/></svg>74</li></ul></article>
+      </div>
+      <button class="cel-proximo" aria-label="Próximo vídeo"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+    </div>
+    <div class="texto">
+      <h2>Role como você já rola</h2>
+      <p>Só que aqui cada vídeo é alguém trabalhando ou uma vaga aberta. A tela pega a cor de quem está em cena.</p>
+      <p class="fala" id="fala" aria-live="off"><b>Marli</b><span>“Sai da terra de manhã e chega na sua porta à tarde.”</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="roteiro-faixa" style="--cor:#FFCB1F">
   <svg class="pano" aria-hidden="true"><path/></svg>
   <div class="dentro duas">
     <div class="texto">
       <h2>25 segundos valem mais que duas páginas</h2>
-      <p>Você não precisa saber falar para a câmera. O app diz o que filmar enquanto você grava, e o seu trabalho faz o resto.</p>
+      <p>Você não precisa falar para a câmera. O app diz o que filmar enquanto você grava, e o seu trabalho faz o resto.</p>
       <ol class="roteiro" id="roteiro">
         <li data-seg="3"><b>3 s</b>Comece com a mão já trabalhando</li>
         <li data-seg="10"><b>10 s</b>Mostre a parte mais difícil</li>
@@ -58,7 +86,7 @@
       </ol>
     </div>
     <div class="gravando">
-      <video src="assets/videos/marli-costura.mp4" poster="assets/videos/marli-costura.webp" muted loop playsinline preload="metadata"></video>
+      <video src="assets/videos/antonio-bancada.mp4" poster="assets/videos/antonio-bancada.webp" muted loop playsinline preload="metadata"></video>
       <div class="trechos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <p id="deixa" aria-hidden="true">Comece com a mão já trabalhando</p>
       <span class="rec" aria-hidden="true"></span>
@@ -71,14 +99,20 @@
   <div class="dentro">
     <div class="texto largo">
       <h2>Vaga sem salário não entra</h2>
-      <p>O valor aparece antes de tudo. E a empresa promete um prazo para responder: se não cumprir, todo candidato vê.</p>
+      <p>O valor aparece antes de tudo, e a empresa promete um prazo para responder. Arraste a bolinha e veja quem paga o que você quer.</p>
     </div>
-    <div class="vagas">
-      <a data-rota="/vagas" style="--cor:#FFFFFF"><img src="assets/videos/taina-solda.webp" alt="" loading="lazy"><strong><small>R$</small>4.200 <small>a</small> 5.600</strong><b>Soldador(a) naval</b><span>Itajaí, SC, CLT</span><em>Responde em 5 dias</em></a>
-      <a data-rota="/vagas" style="--cor:#FFCB1F"><img src="assets/videos/jonas-dica.webp" alt="" loading="lazy"><strong><small>R$</small>2.900 <small>a</small> 3.800</strong><b>Instalador(a) de painel solar</b><span>Recife, PE, CLT</span><em>Responde em 3 dias</em></a>
-      <a data-rota="/vagas" style="--cor:#FF8DBB"><img src="assets/videos/cida-bolo.webp" alt="" loading="lazy"><strong><small>R$</small>2.600 <small>a</small> 3.300</strong><b>Confeiteiro(a) de vitrine</b><span>Belo Horizonte, MG, CLT</span><em>Responde em 5 dias</em></a>
+  </div>
+  <div class="cama-elastica regua" id="regua">
+    <svg class="pano" aria-hidden="true"><path/></svg>
+    <span class="bolinha" aria-hidden="true"><b id="quanto">R$ 2.500</b></span>
+    <input type="range" id="salario" min="1500" max="4500" step="100" value="2500" aria-label="Quero ganhar pelo menos">
+  </div>
+  <div class="na-regua">
+    <div class="dentro">
+      <h3 id="quantas" aria-live="polite">Nove vagas pagam isso ou mais</h3>
+      <div class="vagas" id="lista-vagas"></div>
+      <a class="botao grande" data-rota="/vagas">Ver todas as vagas</a>
     </div>
-    <a class="botao grande" data-rota="/vagas">Ver todas as vagas</a>
   </div>
 </section>
 
@@ -89,7 +123,7 @@
     <p id="match-texto">Gostou do trabalho de alguém? Segure o botão. Se a outra pessoa também quiser, a conversa abre. Ninguém recebe mensagem de estranho.</p>
     <button class="botao grande segura" id="segura"><span>Segure aqui</span><i aria-hidden="true">Segure aqui</i></button>
     <div class="cama-elastica pula-dois" id="dupla"><svg class="pano" aria-hidden="true"><path/></svg>
-      <img src="assets/fotos/davi.barista.webp" alt="Davi, barista" class="bola"><img src="assets/fotos/cida.moraes.webp" alt="Cida, confeiteira" class="bola"></div>
+      <img src="assets/fotos/davi.barista.webp" alt="Davi, barista" class="bola"><img src="assets/fotos/camila.move.webp" alt="Camila, professora de yoga" class="bola"></div>
   </div>
 </section>
 
@@ -99,16 +133,16 @@
     <div class="texto">
       <h2 class="menor">Cabe todo trampo</h2>
       <ul id="trampos">
-        <li><button data-v="taina-solda">Solda</button></li>
-        <li><button data-v="marli-costura">Costura</button></li>
-        <li><button data-v="davi-cafe">Café</button></li>
-        <li><button data-v="jonas-quadro">Elétrica</button></li>
-        <li><button data-v="felipe-rotina">Código</button></li>
-        <li><button data-v="well-degrade">Barba</button></li>
-        <li><button data-v="mel-portfolio">Design</button></li>
+        <li><button data-v="antonio-bancada" data-cor="#FFCB1F">Madeira</button></li>
+        <li><button data-v="theo-marca" data-cor="#4FD184">Design</button></li>
+        <li><button data-v="bia-cupcake" data-cor="#FF8DBB">Doce</button></li>
+        <li><button data-v="lucas-corre" data-cor="#C5DF3C">Entrega</button></li>
+        <li><button data-v="felipe-deploy" data-cor="#6BB0FF">Código</button></li>
+        <li><button data-v="jonas-pintura" data-cor="#3FD2CB">Pintura</button></li>
+        <li><button data-v="neide-barro" data-cor="#FF9340">Barro</button></li>
       </ul>
     </div>
-    <div class="tela-trampo"><video id="video-trampo" src="assets/videos/taina-solda.mp4" poster="assets/videos/taina-solda.webp" muted loop playsinline preload="metadata"></video></div>
+    <div class="tela-trampo"><video id="video-trampo" src="assets/videos/antonio-bancada.mp4" poster="assets/videos/antonio-bancada.webp" muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
@@ -136,8 +170,8 @@
 </main>
 
 <footer>
-  <span class="marca"><svg><use href="#simbolo"/></svg><span>trampee</span></span>
-  <p>As pessoas, empresas e vagas mostradas aqui são personagens criados para a demonstração.</p>
+  <a href="#inicio" class="marca" aria-label="Voltar ao topo"><svg><use href="#simbolo"/></svg><span>trampee</span></a>
+  <p>Página de demonstração. Perfis, empresas, vagas e números são inventados. As cenas são do banco de vídeos <a href="https://coverr.co" rel="noopener">Coverr</a>, e quem aparece nelas não tem relação com o Trampee.</p>
 </footer>
 <script type="module" src="script.js"></script>
 </body>
