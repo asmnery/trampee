@@ -82,10 +82,11 @@ function Privada({ children, empresa }: { children: ReactNode; empresa?: boolean
 // Durante a transição o navegador não aceita clique. Por isso ela é curta e não acontece
 // ao trocar de vaga ou de conversa dentro da mesma tela.
 const comTransicao: AroundNavHandler = (navegar, para, opcoes) => {
-  const doc = document as Document & { startViewTransition?: (f: () => void) => unknown }
+  const doc = document as Document & { startViewTransition?: (f: () => void) => { ready: Promise<void> } }
   const mesmaTela = location.pathname.split('/')[2] === para.split(/[/?]/)[1]
   if (!doc.startViewTransition || mesmaTela || opcoes?.replace || semMovimento() || document.querySelector('dialog[open]')) return navegar(para, opcoes)
-  doc.startViewTransition(() => flushSync(() => navegar(para, opcoes)))
+  // Com a aba escondida a animação é cancelada; a navegação acontece do mesmo jeito.
+  doc.startViewTransition(() => flushSync(() => navegar(para, opcoes))).ready.catch(() => {})
 }
 
 function App() {
